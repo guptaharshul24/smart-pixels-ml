@@ -737,7 +737,10 @@ class OptimizedDataGenerator(tf.keras.utils.Sequence):
         # (rows, 16, 16, 2) -- do not use self.input_shape, which stores the
         # channel-FIRST (2, 16, 16) convention used elsewhere in this file (e.g. the
         # reconstruction reshape) and is not the on-disk layout for this tensor.
-        X_batch = tf.ensure_shape(X_batch, [None, 16, 16, 2])
+        # The channel count is the NUMBER OF TIME SLICES, which is input_shape[0]
+        # under that channel-first convention: 2 for the 2ns/5ns sets (identical
+        # to the literal this replaced) and 71 for the router discovery set.
+        X_batch = tf.ensure_shape(X_batch, [None, 16, 16, int(self.input_shape[0])])
         y_batch = tf.ensure_shape(y_batch, [None, len(self.labels_list)])
 
         if self.quantize:

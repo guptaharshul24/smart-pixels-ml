@@ -210,8 +210,20 @@ by residual width alone, which is why every eval now emits these plots.
 
 Eval outputs live in `plotting/part2_no_noise_delay/64d9b19b_shift{0,1p6,3p2}/`
 and `plotting/part2p5_no_noise_delay/e61b24cc_shift{0,1p6,3p2}/`. The September
-run on the superseded LUT is kept alongside as `*_SUPERSEDED_oldLUT/`, and the two
-superseded TFR sets as `..._delay_SUPERSEDED_*` on `/work`.
+run on the superseded LUT is kept alongside as `*_SUPERSEDED_oldLUT/`.
+
+Of the two superseded TFR val sets on `/work`, only
+`..._delay_SUPERSEDED_holedLUT` remains. It is the direct predecessor of the
+current LUT, built the same way and differing only in the hole in threshold 3,
+so it is what a "what did filling the hole change?" comparison would need.
+
+`..._delay_SUPERSEDED_oldLUT_interpolated` was **deleted on 2026-11-15** to
+reclaim space. It was dead twice over: an older LUT *and* interpolation between
+time slices, which Settled below rules out as a method rather than as a version,
+so no LUT revision could bring it back into use. Its `metadata.json` is kept
+here as `SUPERSEDED_oldLUT_interpolated_metadata.json`, and the set itself is
+regenerable with `generate_tfr_delay_val.py` since every LUT version is
+committed in this directory.
 
 ## Settled
 

@@ -1,0 +1,413 @@
+{
+  "model_version": "onset_aligned_v2",
+  "source_sha256": "dc052ba5f99fdec5d70da793b2eb0d5846734868f51d6f88628ed32895cbfb3e",
+  "input_unit": "electrons",
+  "output_unit": "ns",
+  "error_unit": "ps",
+  "architecture": [
+    2,
+    4,
+    1
+  ],
+  "parameter_count": 305,
+  "full_lut_fit_training_error": {
+    "all": {
+      "n": 9561,
+      "nonfinite_or_nonpositive": 0,
+      "rmse_ps": 9.43811724983377,
+      "mae_ps": 2.6011257657965183,
+      "p95_abs_ps": 7.034438738157345,
+      "max_abs_ps": 335.05711068555576,
+      "fraction_within_10_ps": 0.9723878255412614
+    },
+    "near_onset": {
+      "n": 452,
+      "nonfinite_or_nonpositive": 0,
+      "rmse_ps": 41.61247913204006,
+      "mae_ps": 19.950904487744637,
+      "p95_abs_ps": 78.30589175020853,
+      "max_abs_ps": 335.05711068555576,
+      "fraction_within_10_ps": 0.5641592920353983
+    },
+    "bulk": {
+      "n": 9109,
+      "nonfinite_or_nonpositive": 0,
+      "rmse_ps": 2.7521151154047003,
+      "mae_ps": 1.7402079941069206,
+      "p95_abs_ps": 4.960657136127768,
+      "max_abs_ps": 48.60818280951662,
+      "fraction_within_10_ps": 0.9926446371720277
+    }
+  },
+  "original_withheld_columns_all_2607_points": {
+    "all": {
+      "n": 2607,
+      "nonfinite_or_nonpositive": 0,
+      "rmse_ps": 43.56847861042069,
+      "mae_ps": 4.663029670323104,
+      "p95_abs_ps": 6.774735700090987,
+      "max_abs_ps": 1483.1902727168967,
+      "fraction_within_10_ps": 0.9677790563866513
+    },
+    "near_onset": {
+      "n": 125,
+      "nonfinite_or_nonpositive": 0,
+      "rmse_ps": 198.65281968633445,
+      "mae_ps": 59.98428290896593,
+      "p95_abs_ps": 278.1479179111662,
+      "max_abs_ps": 1483.1902727168967,
+      "fraction_within_10_ps": 0.432
+    },
+    "bulk": {
+      "n": 2482,
+      "nonfinite_or_nonpositive": 0,
+      "rmse_ps": 2.5207993790160903,
+      "mae_ps": 1.8769069246219134,
+      "p95_abs_ps": 4.372425293030768,
+      "max_abs_ps": 20.76110362836303,
+      "fraction_within_10_ps": 0.9947622884770346
+    }
+  },
+  "continuation_protocol": "Each fold excludes all held-out delays; input normalization stays fixed at the original bounds. Threshold bands and anchor availability use only retained training rows. All folds are reused development diagnostics, not independent final validation.",
+  "continuation_rule": "Linear interpolation between band-edge predicted delays at fixed charge; outside threshold range, extend the secant across the adjacent retained band. Q >= 1.5*max(requested threshold, both anchors); no charge extrapolation.",
+  "continued_folds": {
+    "isolated_columns": {
+      "n_total": 2607,
+      "n_returned": 2605,
+      "n_declined": 2,
+      "raw_network_all": {
+        "n": 2607,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 43.56847861042069,
+        "mae_ps": 4.663029670323104,
+        "p95_abs_ps": 6.774735700090987,
+        "max_abs_ps": 1483.1902727168967,
+        "fraction_within_10_ps": 0.9677790563866513
+      },
+      "raw_network_common": {
+        "n": 2605,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 30.695767846951497,
+        "mae_ps": 3.8890040020612995,
+        "p95_abs_ps": 6.694164654575187,
+        "max_abs_ps": 1050.9216403791797,
+        "fraction_within_10_ps": 0.9685220729366603
+      },
+      "continuation_common": {
+        "n": 2605,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 30.695767846951497,
+        "mae_ps": 3.8890040020612995,
+        "p95_abs_ps": 6.694164654575187,
+        "max_abs_ps": 1050.9216403791797,
+        "fraction_within_10_ps": 0.9685220729366603
+      },
+      "statuses": {
+        "below_charge_guard": 2,
+        "near_onset_prediction": 123,
+        "within_sampled_threshold_band": 2482
+      }
+    },
+    "middle_band": {
+      "n_total": 3259,
+      "n_returned": 2684,
+      "n_declined": 575,
+      "raw_network_all": {
+        "n": 3259,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 513.6129807731453,
+        "mae_ps": 408.52515332980624,
+        "p95_abs_ps": 664.8212531621953,
+        "max_abs_ps": 7342.537321794151,
+        "fraction_within_10_ps": 0.012580546179809757
+      },
+      "raw_network_common": {
+        "n": 2684,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 422.5907313374783,
+        "mae_ps": 390.1766812320711,
+        "p95_abs_ps": 621.2451661020013,
+        "max_abs_ps": 792.8010544868058,
+        "fraction_within_10_ps": 0.0067064083457526085
+      },
+      "continuation_common": {
+        "n": 2684,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 10.499081536676169,
+        "mae_ps": 9.319912125064299,
+        "p95_abs_ps": 16.616782695484343,
+        "max_abs_ps": 25.175302648042575,
+        "fraction_within_10_ps": 0.5339046199701938
+      },
+      "statuses": {
+        "below_continuation_guard": 575,
+        "unvalidated_gap_bridge": 2684
+      }
+    },
+    "upper_edge": {
+      "n_total": 1344,
+      "n_returned": 1207,
+      "n_declined": 137,
+      "raw_network_all": {
+        "n": 1344,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 891.6474427114292,
+        "mae_ps": 484.84684123427974,
+        "p95_abs_ps": 1189.1611237994152,
+        "max_abs_ps": 13755.30022980309,
+        "fraction_within_10_ps": 0.06324404761904762
+      },
+      "raw_network_common": {
+        "n": 1207,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 541.4969453939458,
+        "mae_ps": 399.9829050004603,
+        "p95_abs_ps": 1073.5249851516878,
+        "max_abs_ps": 1252.9097846403588,
+        "fraction_within_10_ps": 0.06710853355426678
+      },
+      "continuation_common": {
+        "n": 1207,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 6.495090963062942,
+        "mae_ps": 4.368648919338204,
+        "p95_abs_ps": 13.437959081561834,
+        "max_abs_ps": 28.726772522595034,
+        "fraction_within_10_ps": 0.8616404308202155
+      },
+      "statuses": {
+        "below_continuation_guard": 137,
+        "unvalidated_extrapolation": 1207
+      }
+    },
+    "upper_band": {
+      "n_total": 2965,
+      "n_returned": 2667,
+      "n_declined": 298,
+      "raw_network_all": {
+        "n": 2965,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 1368.7406165839377,
+        "mae_ps": 511.6096097461982,
+        "p95_abs_ps": 389.67639758359854,
+        "max_abs_ps": 14271.969238536069,
+        "fraction_within_10_ps": 0.0016863406408094434
+      },
+      "raw_network_common": {
+        "n": 2667,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 318.18678290126803,
+        "mae_ps": 313.98106480114245,
+        "p95_abs_ps": 377.20461562945866,
+        "max_abs_ps": 399.5389247436674,
+        "fraction_within_10_ps": 0.0
+      },
+      "continuation_common": {
+        "n": 2667,
+        "nonfinite_or_nonpositive": 0,
+        "rmse_ps": 92.64749530754624,
+        "mae_ps": 72.47146532652873,
+        "p95_abs_ps": 210.07075547593877,
+        "max_abs_ps": 226.8511000795912,
+        "fraction_within_10_ps": 0.04199475065616798
+      },
+      "statuses": {
+        "below_continuation_guard": 298,
+        "unvalidated_extrapolation": 2667
+      }
+    }
+  },
+  "historical_note": "continuation_protocol, continuation_rule and continued_folds describe v1, before onset alignment. See onset_alignment_update for current coverage and the exact change.",
+  "onset_alignment_update": {
+    "source_sha256": "dc052ba5f99fdec5d70da793b2eb0d5846734868f51d6f88628ed32895cbfb3e",
+    "model_version": "onset_aligned_v2",
+    "protocol": "Reuse saved networks refitted with entire regions withheld. First-recorded anchor charges come only from each fold's retained training rows. Additive and ratio alignment were explored on the middle-band development fold; additive had lower error. These are reused development diagnostics, not independent final validation.",
+    "rule": "Let f=(T-Ta)/(Tb-Ta), S=(1-f)*Sa+f*Sb, B=max(1.5*Tb,Sa,Sb), u=(Q-S)/(B-S), w=1-3u^2+2u^3. For S<=Q<B, evaluate anchors at Qa=Q+w*(Sa-S), Qb=Q+w*(Sb-S), then blend delays with f. For Q>=B retain the old fixed-charge rule exactly. Decline Q<S. External threshold extrapolation is unchanged.",
+    "selection_comparison_middle_band": {
+      "additive_new_point_rmse_ps": 100.1744763692687,
+      "ratio_new_point_rmse_ps": 140.9061901646039,
+      "note": "Exploratory comparison on the same 572 added points; ratio alignment was not deployed."
+    },
+    "folds": {
+      "isolated_columns": {
+        "n_total": 2607,
+        "n_previous": 2605,
+        "n_returned": 2605,
+        "n_newly_returned": 0,
+        "n_declined": 2,
+        "previous_common": {
+          "n": 2605,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 30.695767846951497,
+          "mae_ps": 3.8890040020612995,
+          "p95_abs_ps": 6.694164654575187,
+          "max_abs_ps": 1050.9216403791797,
+          "fraction_within_10_ps": 0.9685220729366603
+        },
+        "updated_common": {
+          "n": 2605,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 30.695767846951497,
+          "mae_ps": 3.8890040020612995,
+          "p95_abs_ps": 6.694164654575187,
+          "max_abs_ps": 1050.9216403791797,
+          "fraction_within_10_ps": 0.9685220729366603
+        },
+        "updated_all_returned": {
+          "n": 2605,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 30.695767846951497,
+          "mae_ps": 3.8890040020612995,
+          "p95_abs_ps": 6.694164654575187,
+          "max_abs_ps": 1050.9216403791797,
+          "fraction_within_10_ps": 0.9685220729366603
+        },
+        "newly_returned": null,
+        "raw_network_on_newly_returned": null,
+        "statuses": {
+          "below_charge_guard": 2,
+          "near_onset_prediction": 123,
+          "within_sampled_threshold_band": 2482
+        }
+      },
+      "middle_band": {
+        "n_total": 3259,
+        "n_previous": 2684,
+        "n_returned": 3256,
+        "n_newly_returned": 572,
+        "n_declined": 3,
+        "previous_common": {
+          "n": 2684,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 10.499081536676169,
+          "mae_ps": 9.319912125064299,
+          "p95_abs_ps": 16.616782695484343,
+          "max_abs_ps": 25.175302648042575,
+          "fraction_within_10_ps": 0.5339046199701938
+        },
+        "updated_common": {
+          "n": 2684,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 10.499081536676169,
+          "mae_ps": 9.319912125064299,
+          "p95_abs_ps": 16.616782695484343,
+          "max_abs_ps": 25.175302648042575,
+          "fraction_within_10_ps": 0.5339046199701938
+        },
+        "updated_all_returned": {
+          "n": 3256,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 43.05529251550526,
+          "mae_ps": 18.618236186303793,
+          "p95_abs_ps": 98.00034508635602,
+          "max_abs_ps": 1029.7008506326008,
+          "fraction_within_10_ps": 0.4966216216216216
+        },
+        "newly_returned": {
+          "n": 572,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 100.1744763692687,
+          "mae_ps": 62.24883370442758,
+          "p95_abs_ps": 129.36071033082337,
+          "max_abs_ps": 1029.7008506326008,
+          "fraction_within_10_ps": 0.32167832167832167
+        },
+        "raw_network_on_newly_returned": {
+          "n": 572,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 717.9655850982231,
+          "mae_ps": 470.32029971582455,
+          "p95_abs_ps": 1800.7725255495805,
+          "max_abs_ps": 3241.3386953033905,
+          "fraction_within_10_ps": 0.04020979020979021
+        },
+        "statuses": {
+          "below_estimated_onset": 3,
+          "unvalidated_gap_bridge": 2684,
+          "unvalidated_onset_bridge": 572
+        }
+      },
+      "upper_edge": {
+        "n_total": 1344,
+        "n_previous": 1207,
+        "n_returned": 1207,
+        "n_newly_returned": 0,
+        "n_declined": 137,
+        "previous_common": {
+          "n": 1207,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 6.495090963062942,
+          "mae_ps": 4.368648919338204,
+          "p95_abs_ps": 13.437959081561834,
+          "max_abs_ps": 28.726772522595034,
+          "fraction_within_10_ps": 0.8616404308202155
+        },
+        "updated_common": {
+          "n": 1207,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 6.495090963062942,
+          "mae_ps": 4.368648919338204,
+          "p95_abs_ps": 13.437959081561834,
+          "max_abs_ps": 28.726772522595034,
+          "fraction_within_10_ps": 0.8616404308202155
+        },
+        "updated_all_returned": {
+          "n": 1207,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 6.495090963062942,
+          "mae_ps": 4.368648919338204,
+          "p95_abs_ps": 13.437959081561834,
+          "max_abs_ps": 28.726772522595034,
+          "fraction_within_10_ps": 0.8616404308202155
+        },
+        "newly_returned": null,
+        "raw_network_on_newly_returned": null,
+        "statuses": {
+          "below_continuation_guard": 137,
+          "unvalidated_extrapolation": 1207
+        }
+      },
+      "upper_band": {
+        "n_total": 2965,
+        "n_previous": 2667,
+        "n_returned": 2667,
+        "n_newly_returned": 0,
+        "n_declined": 298,
+        "previous_common": {
+          "n": 2667,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 92.64749530754624,
+          "mae_ps": 72.47146532652873,
+          "p95_abs_ps": 210.07075547593877,
+          "max_abs_ps": 226.8511000795912,
+          "fraction_within_10_ps": 0.04199475065616798
+        },
+        "updated_common": {
+          "n": 2667,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 92.64749530754624,
+          "mae_ps": 72.47146532652873,
+          "p95_abs_ps": 210.07075547593877,
+          "max_abs_ps": 226.8511000795912,
+          "fraction_within_10_ps": 0.04199475065616798
+        },
+        "updated_all_returned": {
+          "n": 2667,
+          "nonfinite_or_nonpositive": 0,
+          "rmse_ps": 92.64749530754624,
+          "mae_ps": 72.47146532652873,
+          "p95_abs_ps": 210.07075547593877,
+          "max_abs_ps": 226.8511000795912,
+          "fraction_within_10_ps": 0.04199475065616798
+        },
+        "newly_returned": null,
+        "raw_network_on_newly_returned": null,
+        "statuses": {
+          "below_continuation_guard": 298,
+          "unvalidated_extrapolation": 2667
+        }
+      }
+    }
+  },
+  "limitations": "Reused development diagnostics. Not independently validated at arbitrary new thresholds, operating conditions, or omitted onset points. No application error tolerance specified."
+}

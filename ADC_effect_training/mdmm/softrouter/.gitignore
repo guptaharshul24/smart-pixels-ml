@@ -1,0 +1,22 @@
+# Regenerable output. Everything here can be rebuilt from the campaign
+# directories on /work with the plot scripts in this directory, so only the
+# code, the docs and the ARCHIVED log copies are tracked.
+#
+# The archived CSV/JSONL under archive_attempt1/ and archive_logs_campaign1/ is
+# deliberately NOT ignored: those are the only surviving copies of campaigns
+# whose checkpoints were deleted to reclaim disk, and they are what the
+# plotting scripts in plotting/rnd_thr_noise_corr_1ns6ns/ now read.
+
+*.png
+*.gif
+*.out
+runLOG_*.txt
+supervisor*.log
+.supervisor.lock
+STOP_SUPERVISOR
+
+# The root .gitignore excludes *.csv. Re-include ONLY the archived per-epoch
+# logs: their campaigns' checkpoints were deleted to reclaim disk, so these
+# files are the result, not a cache.
+!archive_attempt1/*.csv
+!archive_logs_campaign1/**/*.csv

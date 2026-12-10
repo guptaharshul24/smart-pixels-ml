@@ -48,6 +48,29 @@ CONDITIONS = {
             "4-quantized": "raw_pixelAV_training/plotting/17f79cba/predictions.csv",
         },
     },
+    # The noisy counterpart, and the ONLY noisy run this dataset has.
+    #
+    # Filed under 3-input_dig_2t, same as the rows it sits with. Stage 1 runs the
+    # DG with quantize=False, but that is only because the quantization happens
+    # INSIDE the model: SoftQuantizeLayer is the first layer, so the network body
+    # sees 4-level quantized input and the ADC is in the loop. It is digitized
+    # input; the thresholds are merely soft and trainable rather than frozen and
+    # hard-bucketized. Calling it full precision would be wrong.
+    #
+    # What does NOT match the frontend dataset's noisy rows: the noise here is
+    # plain i.i.d. Gaussian, mu=0 sigma=80 e-, applied in CHARGE, following
+    # upstream's convention for this dataset, whereas the frontend model is
+    # correlated and mV-scale. So the two datasets' noisy conditions are not
+    # comparable to each other, which is why the cross-dataset comparison runs
+    # on no_noise.
+    #
+    # Same label scale as the no-noise runs, confirmed against both runs'
+    # residual_summary.txt.
+    "pixelav_matched_noisy": {
+        "transformer": {
+            "3-input_dig_2t": "raw_pixelAV_training/plotting/1e65a8aa/predictions.csv",
+        },
+    },
 }
 
 

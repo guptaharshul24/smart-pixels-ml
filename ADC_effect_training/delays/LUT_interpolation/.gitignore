@@ -1,0 +1,4 @@
+# The as-delivered archive duplicates delay_continuation_model/ byte for byte
+# (17 of its 18 files). The extracted tree is tracked instead: diffable, and it
+# keeps manifest.json for provenance.
+delay_continuation_model.zip

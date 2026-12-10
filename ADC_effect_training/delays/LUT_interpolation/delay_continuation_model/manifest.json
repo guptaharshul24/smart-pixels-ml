@@ -1,0 +1,21 @@
+{
+  "description": "SHA-256 snapshot integrity checks, not a signed authenticity guarantee.",
+  "sha256": {
+    "README.md": "69c07401a3c8533c1cf093a1a5494ee3bb44030679059274f3c6554d75b0f2b0",
+    "AGENTS.md": "a024cf5cc220585ac217b3c0b44d8bfc69f39672dad4f5c819df6c1d3f27b7f6",
+    "README.txt": "9b621161acf6fa85e53ccf0dd98cb7fbcc184caeb6b6966c75a577a193fc0e0b",
+    "example.py": "3d9ab6a795c3ce5e825a7a0225cc8cb6d28651ae307ac5fca94c6934c0d1fbda",
+    "verify_package.py": "575f5ea3d88ef2626900fc7342c979e5bc7eb35041f58b9cc3af42304931efb3",
+    "requirements.txt": "983665a6331eda07ab1f4b23ef92d66f4b024c27b360ee0e7420511ef3b28c64",
+    "validation_summary.json": "72e3a9ba5f54982094cf5928928a2c95b60d54ea0ec3fa0b884e72cd1a4f2ee8",
+    "reference_predictions.json": "92a706b2f5d2948c3acaa86b5c94b5faf61eca8f869ed24245da00f6ef2544f8",
+    "spline_network.py": "c04ce0c828f6e3dd1b13f7cb4da6e92479c5a68f257bdd9ee5632698c1f8b61a",
+    "network_model.json": "2296bbb0482fc09c741c7c571f22dbf622788d5da47f08679e7ae72f189766dd",
+    "continuation_comparison.png": "ee3536c6751c18758b77aaaf6c4ff739dc50d0144cb154fc852b81e9e229aa56",
+    "continuation_holdouts.png": "75e7df0ffcf6e79c6c19327823fd7d21f99e1706a1a5e84dab2dbe832f72b785",
+    "continuation_thresholds.png": "7da4963f9d6cb7d99c53397c6ce9c6e01a204f0fbf43e65d19944661b3bfc5d0",
+    "delay_continuation_curves.html": "2514d5ad0a1c0f735f4ff93cdc04bb2c671c1f92e8b6e0d1eeb67d2fb3b43c78",
+    "onset_holdouts.png": "f6e6bdc28f56dcaca65a85f523fd91612161c775c1a45a48038cbc94d4fd0e3f",
+    "continuation_v1_reference_predictions.json": "478db841f8f94ae279f607e59a68156137fda40a926403f5a96eb9354357ddd8"
+  }
+}

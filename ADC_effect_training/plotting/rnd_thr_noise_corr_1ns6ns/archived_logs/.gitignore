@@ -1,0 +1,5 @@
+# The root .gitignore excludes *.csv, but these are the only surviving copies of
+# the trained_models_1_6_noise_corr campaign (125 GB of checkpoints deleted
+# 2026-11-15). plot_run_losses_rnd_thr_noise_corr_1ns6ns.py reads them directly.
+!*.csv
+!**/*.csv

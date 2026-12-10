@@ -128,6 +128,20 @@ def load(name):
 MODES = {
     "main":  {"exclude": {"no_noise_delay", "no_noise_delay_retimed"}, "out": "residual_comparison.png",
               "title": "Residual comparison: Different architectures and pixelAV vs frontend effects"},
+    # Talk version: our own training stages plus the pixelAV raw-charge
+    # reference, with the statistics-matched control and the delay conditions
+    # left out so the figure carries the staging story alone.
+    # Explicit order: the ViT corr_noise row sits directly above its no_noise twin
+    # (it is the closest thing to a Stage 1 row the comparison has), and the two
+    # are clubbed by the family map below. The Conv2D corr_noise row is left out
+    # deliberately — its stage has no quantized counterpart in that condition.
+    "stages": {"order": [("max_2dconv", "pixelav"),
+                         ("transformer", "frontend"),
+                         ("transformer", "no_noise"),
+                         ("max_2dconv", "no_noise")],
+               "family": {"frontend": "frontend", "no_noise": "frontend"},
+               "out": "residual_comparison_stage1_to_4.png",
+               "title": "Residual comparison across training stages, with the pixelAV raw-charge reference"},
     "delay": {"only": {("max_2dconv", "no_noise"), ("max_2dconv", "no_noise_delay"),
                        ("max_2dconv", "no_noise_delay_retimed")},
               "out": "residual_comparison_delay.png",
@@ -135,19 +149,30 @@ MODES = {
 }
 
 
-def row_geometry(groups, data):
+def row_geometry(groups, data, family=None):
     """-> (y_positions, group_boxes, divider_ys) for a set of rows."""
     # Rows pair up visually (tighter gap) when adjacent groups share the same
     # dataset condition and differ only by architecture (e.g. ViT vs Max Conv2D
     # both on pixelav_matched) -- makes the ViT/Max Conv2D comparison at a given
     # condition easy to read at a glance without merging the two rows together.
+    # With a `family` map, conditions that are noise variants of one dataset count
+    # as one group: two rows of the SAME architecture in one family (e.g. the ViT
+    # at corr_noise and at no_noise) sit NOISE_GAP apart, which is the step
+    # VARIANT_Y_OFFSETS uses between digitized and quantized, so they read as two
+    # variants of one entry. Without the map the behaviour is the original one.
     NORMAL_GAP = 1.0
     PAIR_GAP = 0.5
+    NOISE_GAP = abs(VARIANT_Y_OFFSETS[2] - VARIANT_Y_OFFSETS[3])
+    fam = [(family or {}).get(g[1], g[1]) for g in groups]
     cur_y = float(len(groups))
     y_positions = [cur_y]
     for i in range(1, len(groups)):
-        same_condition = groups[i][1] == groups[i - 1][1]
-        cur_y -= PAIR_GAP if same_condition else NORMAL_GAP
+        if fam[i] != fam[i - 1]:
+            cur_y -= NORMAL_GAP
+        elif family and groups[i][0] == groups[i - 1][0]:
+            cur_y -= NOISE_GAP
+        else:
+            cur_y -= PAIR_GAP
         y_positions.append(cur_y)
 
     # Precompute each row's actual marker y-values (only for variants present),
@@ -173,10 +198,20 @@ def row_geometry(groups, data):
             group_boxes.append((min(ys) - BOX_PAD, max(ys) + BOX_PAD))
             divider_ys.append(y_positions[gi])  # offsets are symmetric around y0
             boxed.add(gi)
-        if gi > 0 and groups[gi][1] == groups[gi - 1][1] and row_marker_ys[gi - 1]:
-            combined = row_marker_ys[gi - 1] + ys
+    # One box per maximal run of same-family rows, rather than one per adjacent
+    # pair: a family of three rows would otherwise draw two overlapping boxes.
+    # With no family map a run is just a same-condition pair, i.e. unchanged.
+    i = 0
+    while i < len(groups):
+        j = i
+        while j + 1 < len(groups) and fam[j + 1] == fam[i]:
+            j += 1
+        run = [k for k in range(i, j + 1) if row_marker_ys[k]]
+        if len(run) > 1:
+            combined = [y for k in run for y in row_marker_ys[k]]
             group_boxes.append((min(combined) - BOX_PAD, max(combined) + BOX_PAD))
-            boxed.update((gi - 1, gi))
+            boxed.update(run)
+        i = j + 1
     # A condition represented by a single architecture (e.g. no_noise_delay, which
     # only has Max Conv2D) pairs with nothing and has fewer than four variants, so
     # neither rule above fires and the row would sit unboxed among boxed ones.
@@ -243,7 +278,9 @@ def main():
             "no_noise_delay": load("no_noise_delay"),
             "no_noise_delay_retimed": load("no_noise_delay_retimed")}
 
-    groups = [g for g in GROUP_ORDER if g[0] in ARCHS and
+    # A mode may give its own row order; otherwise the shared GROUP_ORDER applies.
+    order = cfg.get("order", GROUP_ORDER)
+    groups = [g for g in order if g[0] in ARCHS and
               any(variant in data[g[1]].get(g[0], {}) for variant in VARIANTS)]
     if "exclude" in cfg:
         groups = [g for g in groups if g[1] not in cfg["exclude"]]
@@ -255,7 +292,7 @@ def main():
 
     fig, axes = plt.subplots(1, 4, figsize=(20, 0.7 * len(groups) + 2), sharey=True)
 
-    y_positions, group_boxes, divider_ys = row_geometry(groups, data)
+    y_positions, group_boxes, divider_ys = row_geometry(groups, data, cfg.get("family"))
 
     for ax, (quantity, xlabel) in zip(axes, QUANTITIES):
         draw_panel(ax, quantity, groups, y_positions, data, group_boxes, divider_ys)
